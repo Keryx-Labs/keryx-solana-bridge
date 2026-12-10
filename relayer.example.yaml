@@ -1,0 +1,48 @@
+# Relayer config for Keryx testnet-10 ⇄ Solana devnet.
+# Override any value with env vars, e.g. KERYX_BRIDGE__KERYX__RPC_ADDRESS=...
+
+keryx:
+  # gRPC endpoint of your keryxd node (--rpclisten). Testnet default :22210.
+  rpc_address: "127.0.0.1:22210"
+  # wRPC Borsh endpoint (--rpclisten-borsh), used by the bridge-deposit
+  # wallet tool. Defaults to rpc_address host on port 23210.
+  # wrpc_address: "127.0.0.1:23210"
+  network: "testnet-10"
+  # Multisig deposit address users send KERX / inscriptions to.
+  bridge_address: "keryxtest:REPLACE_ME"
+  # Virtual-chain depth before attesting. 10 BPS => 20 confirmations ≈ 2s of
+  # blue-work; raise for large amounts.
+  required_confirmations: 20
+  poll_interval_secs: 5
+
+solana:
+  rpc_url: "https://api.devnet.solana.com"
+  # Filled in after `anchor deploy` (see README).
+  program_id: "REPLACE_ME"
+  # Base58 keypair of the devnet fee payer (testnet only — never commit a
+  # mainnet key).
+  fee_payer_keypair: "REPLACE_ME"
+  priority_fee_micro_lamports: 10000
+
+guardian:
+  # This guardian's index in the on-chain set.
+  index: 0
+  # File with this guardian's 32-byte ed25519 seed (hex). Generate with:
+  #   cargo run -p keryx-relayer -- keygen
+  key_file: "guardian-0.key"
+  # Full guardian set pubkeys (hex, 32 bytes), in index order. Must match the
+  # set passed to the program's `initialize` instruction.
+  guardian_pubkeys:
+    - "REPLACE_ME"
+  threshold: 1
+
+# Where processed attestation ids are persisted (one hex id per line), so
+# restarts never resubmit a mint. Defaults to relayer-state.txt.
+# state_file: "relayer-state.txt"
+
+# Inference oracle (only needed by inference-relayer / request-inference).
+# gateway:
+#   url: "http://127.0.0.1:8788"            # keryx-gateway HTTP endpoint
+#   api_key: "REPLACE_ME"                    # KERYX_GATEWAY_API_KEY
+#   inference_program_id: "D6CrzrxiQLUKNBhL9DFqDXGDwKN6JLSDZpwX7H27YcYD"
+#   poll_interval_secs: 5
