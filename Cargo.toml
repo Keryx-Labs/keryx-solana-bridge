@@ -1,0 +1,15 @@
+[workspace]
+members = ["crates/attestation", "crates/keryx-relayer"]
+exclude = ["programs/keryx-bridge"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/Keryx-labs/keryx-solana-bridge"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+overflow-checks = true

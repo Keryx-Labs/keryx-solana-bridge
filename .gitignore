@@ -1,0 +1,32 @@
+# ── Secrets: never commit keys ──────────────────────────────
+# Program deploy keypair (controls the on-chain program's upgrade authority)
+program-keypair.json
+*-keypair.json
+# Guardian ed25519 seeds (testnet + mainnet)
+*.key
+guardian-*.key
+# Solana CLI wallet if ever copied in
+id.json
+
+# ── Local relayer config (contains key paths / fee payer) ────
+relayer.yaml
+relayer.local.yaml
+# Runtime state: processed attestation ids
+relayer-state.txt
+
+# ── Rust build artifacts ──────────────────────────────────────
+target/
+**/target/
+
+# ── Anchor / Node (TS tests, generated clients) ──────────────
+node_modules/
+.anchor/
+test-ledger/
+.yarn/
+
+# ── Editor / OS noise ─────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+.DS_Store
+programs/keryx-inference/program-keypair.json
